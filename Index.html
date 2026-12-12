@@ -1,1 +1,136 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#050914;
+ font-family:Arial,sans-serif;
+ color:white;
+}
+.calculator{
+ width:340px;
+ padding:22px;
+ border-radius:25px;
+ background:#151f32;
+ box-shadow:0 0 25px #008cff;
+}
+h2{
+ text-align:center;
+ color:#28a5ff;
+}
+#display{
+ width:100%;
+ height:80px;
+ background:#03070e;
+ color:white;
+ border:2px solid #087cff;
+ border-radius:12px;
+ font-size:32px;
+ text-align:right;
+ padding:12px;
+ margin:12px 0 18px;
+}
+.buttons{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+button{
+ height:62px;
+ border:0;
+ border-radius:14px;
+ background:#087cff;
+ color:white;
+ font-size:23px;
+ font-weight:bold;
+}
+button:active{background:#0052ad}
+.op{background:#174a80}
+.clear{background:#e04455}
+.equal{background:#00a878}
+footer{
+ text-align:center;
+ margin-top:20px;
+ color:#9eb4d2;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>👑 Prince Calculator</h2>
+<input id="display" value="0" readonly>
+<div class="buttons">
+<button class="clear" onclick="clearAll()">AC</button>
+<button class="op" onclick="del()">DEL</button>
+<button class="op" onclick="add('%')">%</button>
+<button class="op" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="op" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="op" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="op" onclick="add('+')">+</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('00')">00</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+<footer>Made with ❤️ by Prince</footer>
+</div>
+
+<script>
+const display=document.getElementById("display");
+
+function add(value){
+ if(display.value==="0" || display.value==="Error"){
+  display.value=value;
+ }else{
+  display.value+=value;
+ }
+}
+
+function clearAll(){
+ display.value="0";
+}
+
+function del(){
+ display.value=display.value.length>1?
+ display.value.slice(0,-1):"0";
+}
+
+function calculate(){
+ try{
+  let expression=display.value;
+  if(!/^[0-9+\-*/%.() ]+$/.test(expression)) throw Error();
+  let answer=Function('"use strict";return ('+expression+')')();
+  if(!Number.isFinite(answer)) throw Error();
+  display.value=String(Number(answer.toFixed(10)));
+ }catch(error){
+  display.value="Error";
+ }
+}
+</script>
+</body>
+</html>
+
+HTML
